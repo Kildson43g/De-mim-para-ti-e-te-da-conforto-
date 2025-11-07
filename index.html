@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pra quando o coração cansar — Carta</title>
+  <style>
+    body{
+      margin:0;
+      background: radial-gradient(circle at top, #1a1d22, #0a0b0d 70%);
+      color:#fff;
+      font-family:'Inter',sans-serif;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:40px;
+      overflow-x:hidden;
+    }
+
+    /* chuva suave */
+    .rain{
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      pointer-events:none;
+      background-image: linear-gradient(to bottom, rgba(255,255,255,0.15) 2px, transparent 2px);
+      background-size:2px 40px;
+      animation: rain 0.4s linear infinite;
+      opacity:0.15;
+    }
+    @keyframes rain{
+      from{background-position:0 0;}
+      to{background-position:0 40px;}
+    }
+
+    .card{
+      max-width:750px;
+      background:rgba(255,255,255,0.06);
+      padding:35px;
+      border-radius:16px;
+      box-shadow:0 8px 40px rgba(0,0,0,0.6);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    h1{
+      color:#e4c08a;
+      margin-bottom:10px;
+      font-size:28px;
+    }
+    .subtitle{
+      color:#cbcfd4;
+      margin-bottom:25px;
+    }
+
+    p{
+      font-size:19px;
+      line-height:1.7;
+      margin:12px 0;
+      white-space:pre-wrap;
+    }
+
+    .signature{
+      margin-top:25px;
+      color:#e4c08a;
+      font-weight:600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rain"></div>
+
+  <div class="card">
+    <h1>Pra quando o coração cansar</h1>
+    <div class="subtitle">Um espaço pra tu respirar um pouco — de alguém que se importa.</div>
+    <div id="texto"></div>
+    <div class="signature">— Zidane ♥</div>
+  </div>
+
+  <audio id="bgAudio" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/03/15/audio_b7a9bfa730.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const linhas = [
+      "Ei,\neu sei que às vezes o dia pesa mais do que devia.",
+      "Tem hora que a gente tenta sorrir, mas parece que o mundo tá meio fora de lugar, sabe?",
+      "E mesmo sem querer, tudo parece perder um pouco da cor.",
+      "",
+      "Eu não quero te encher de palavras bonitas agora,",
+      "só quero que tu saiba que eu tô aqui.",
+      "Não porque eu preciso estar, mas porque eu quero — porque me importo contigo de verdade.",
+      "",
+      "Se hoje tu não quiser falar nada, tudo bem.",
+      "Eu posso só ficar aqui, te ouvindo respirar, deixando o tempo passar devagar.",
+      "Porque às vezes o que a gente precisa não é de conselhos, é só de alguém que fique.",
+      "",
+      "Tu tem um jeito bonito de ser, mesmo quando tá triste.",
+      "E se eu pudesse, te mostrava o quanto ainda existe calma esperando por ti.",
+      "",
+      "Mesmo que o dia tenha sido difícil, mesmo que o coração esteja cansado,",
+      "as coisas vão se ajeitar — uma por uma, no tempo certo.",
+      "",
+      "E até lá, eu fico.",
+      "Pra te lembrar que tu não tá sozinha.",
+      "Pra cuidar de ti, do jeito que eu sei — com carinho e presença.",
+      "",
+      "Então se hoje o dia for só silêncio, deixa que eu te acompanho nele.",
+      "Sem pressa, sem fingir que tá tudo bem.",
+      "Só eu e tu, deixando o tempo fazer o resto."
+    ];
+
+    let indexLinha = 0;
+    let indexChar = 0;
+    const elementoTexto = document.getElementById("texto");
+
+    function digitar() {
+      if(indexLinha < linhas.length){
+        const linhaAtual = linhas[indexLinha];
+        if(indexChar < linhaAtual.length){
+          if(indexChar === 0){
+            const p = document.createElement("p");
+            elementoTexto.appendChild(p);
+          }
+          elementoTexto.lastChild.textContent += linhaAtual[indexChar];
+          indexChar++;
+          setTimeout(digitar, 20);
+        } else {
+          indexChar = 0;
+          indexLinha++;
+          setTimeout(digitar, 300);
+        }
+      }
+    }
+    digitar();
+  </script>
+
+</body>
+</html>
